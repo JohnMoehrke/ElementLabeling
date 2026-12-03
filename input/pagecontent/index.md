@@ -2,10 +2,10 @@
 <div markdown="1" class="dragon">
 
 This is an experimental IG. The content is fully from the perspective of the author, and is not endorsed by HL7 or any other organization. It is intended to be a discussion starter, and to solicit feedback from the community.
-<br/>
-</div>
 
 An experimental FHIR implementation guide showing how Element Labeling of data can be done and how a `Consent` can permit or deny access to that data. This also includes example of use of a rule based on a region outside a given Location, and use of consent limits.
+<br/>
+</div>
 
 <div markdown="1" class="stu-note">
 
