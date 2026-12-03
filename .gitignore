@@ -1,0 +1,11 @@
+*.db
+temp
+template
+output
+input-cache
+fsh-generated
+.vscode
+www
+.index.json
+*.bat
+*.sh
