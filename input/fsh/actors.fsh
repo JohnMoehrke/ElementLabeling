@@ -126,3 +126,24 @@ Usage: #definition
 * format[+] = #xml
 * rest[+].mode = #client
 * rest[=].documentation = "The Agent actor accesses data of any kind on behalf of an Organization, declaring the applicable PurposeOfUse code with each access."
+
+/*
+CodeSystem: RequirementsCategoryCs
+Title: "Requirements Category CodeSystem"
+Description: "CodeSystem for categorizing requirements in the Element Labeling guide."
+* ^experimental = false
+* ^status = #active
+* ^caseSensitive = true
+* #EnforcementPoint "Enforcement Point"
+
+Instance: requirements-category-vs
+InstanceOf: ValueSet
+Title: "Requirements Category ValueSet"
+Description: "ValueSet for categorizing requirements in the Element Labeling guide."
+Usage: #definition
+* name = "requirements-category-vs"
+* status = #active
+* experimental = false
+* date = "2026-11-16"
+* compose.include.system = Canonical(RequirementsCategoryCs)
+*/

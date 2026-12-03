@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="646" viewBox="0 0 640 646" role="img" aria-labelledby="title description">
+  <title id="title">Element labeling within a FHIR Patient</title>
+  <desc id="description">Usual and official names, administrative gender, and birth date have no inline labels. Padlocks mark historic name labeled UNRELIABLE, home address labeled LIVARG, identifier labeled IDS, and gender identity and recorded sex or gender extensions labeled GENDER. Labels describe reliability or sensitivity, not access enforcement.</desc>
+  <defs>
+    <g id="lock" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 13V9a7 7 0 0 1 14 0v4"/>
+      <rect x="3" y="13" width="22" height="18" rx="3"/>
+      <path d="M14 20v5"/>
+    </g>
+  </defs>
+  <rect width="640" height="646" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="24" y="50" width="592" height="554" rx="12" fill="#ffffff" stroke="#bccbd5" stroke-width="2"/>
+    <path d="M36 50h568a12 12 0 0 1 12 12v70H24V62a12 12 0 0 1 12-12z" fill="#eef4f7"/>
+    <text x="40" y="78" font-size="21" font-weight="700" fill="#17344a">Patient</text>
+    <text x="40" y="100" font-size="14" fill="#526473">John Jacob Jingleheimer Schmidt</text>
+    <text x="40" y="121" font-size="12" fill="#334c5c">meta.security: PROCESSINLINELABEL | R | UNRELIABLE | LIVARG | IDS | GENDER</text>
+
+    <rect x="40" y="148" width="560" height="40" rx="6" fill="#f7f9fa" stroke="#dce4e9"/>
+    <text x="56" y="174" font-size="20" font-weight="700" fill="#17344a">Usual and official names</text>
+
+    <rect x="40" y="196" width="560" height="40" rx="6" fill="#f7f9fa" stroke="#dce4e9"/>
+    <text x="56" y="222" font-size="20" font-weight="700" fill="#17344a">Administrative gender and birth date</text>
+
+    <rect x="40" y="244" width="560" height="62" rx="6" fill="#fff8eb" stroke="#d6b46d"/>
+    <use href="#lock" x="56" y="258" color="#8b620d"/>
+    <text x="98" y="270" font-size="20" font-weight="700" fill="#17344a">Historic name</text>
+    <text x="98" y="293" font-size="16" fill="#765509">Inline label: UNRELIABLE</text>
+
+    <rect x="40" y="314" width="560" height="62" rx="6" fill="#fff8eb" stroke="#d6b46d"/>
+    <use href="#lock" x="56" y="328" color="#8b620d"/>
+    <text x="98" y="340" font-size="20" font-weight="700" fill="#17344a">Home address</text>
+    <text x="98" y="363" font-size="16" fill="#765509">Inline label: LIVARG</text>
+
+    <rect x="40" y="384" width="560" height="62" rx="6" fill="#fff8eb" stroke="#d6b46d"/>
+    <use href="#lock" x="56" y="398" color="#8b620d"/>
+    <text x="98" y="410" font-size="20" font-weight="700" fill="#17344a">Identifier</text>
+    <text x="98" y="433" font-size="16" fill="#765509">Inline label: IDS</text>
+
+    <rect x="40" y="454" width="560" height="62" rx="6" fill="#fff8eb" stroke="#d6b46d"/>
+    <use href="#lock" x="56" y="468" color="#8b620d"/>
+    <text x="98" y="480" font-size="20" font-weight="700" fill="#17344a">Gender identity extension</text>
+    <text x="98" y="503" font-size="16" fill="#765509">Inline label: GENDER</text>
+
+    <rect x="40" y="524" width="560" height="62" rx="6" fill="#fff8eb" stroke="#d6b46d"/>
+    <use href="#lock" x="56" y="538" color="#8b620d"/>
+    <text x="98" y="550" font-size="20" font-weight="700" fill="#17344a">Recorded sex or gender extension</text>
+    <text x="98" y="573" font-size="16" fill="#765509">Inline label: GENDER</text>
+
+  </g>
+</svg>

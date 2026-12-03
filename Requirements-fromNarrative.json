@@ -6,5 +6,347 @@
   "title" : "Narrative Conformance Statements",
   "status" : "active",
   "experimental" : false,
-  "description" : "Conformance statements found throughout the narrative of the IG consolidated into this computable resource for traceability purposes"
+  "description" : "Conformance statements found throughout the narrative of the IG consolidated into this computable resource for traceability purposes",
+  "actor" : ["http://johnmoehrke.github.io/ElementLabeling/ActorDefinition/DataRequester",
+  "http://johnmoehrke.github.io/ElementLabeling/ActorDefinition/AccessControl",
+  "http://johnmoehrke.github.io/ElementLabeling/ActorDefinition/ConsentAuthor"],
+  "_actor" : [{
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/6.0/StructureDefinition/extension-Requirements.actor.key",
+      "valueId" : "DataRequester"
+    }]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/6.0/StructureDefinition/extension-Requirements.actor.key",
+      "valueId" : "AccessControl"
+    }]
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/6.0/StructureDefinition/extension-Requirements.actor.key",
+      "valueId" : "ConsentAuthor"
+    }]
+  }],
+  "statement" : [{
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "DataRequester"
+    }],
+    "key" : "accurate-request-context",
+    "requirement" : "The Data Requester **SHALL NOT** misrepresent purpose, identity, or location to obtain access."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ConsentAuthor"
+    }],
+    "key" : "assist-label-selection",
+    "conformance" : ["MAY"],
+    "requirement" : "The Consent Author **MAY** assist an authorized person in selecting elements and labels or previewing a redacted view."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "audit-access-decision",
+    "conformance" : ["SHOULD"],
+    "requirement" : "For each access decision, Access Control **SHOULD** retain an audit record of the applicable Consent or policy and whether information was denied, redacted, or disclosed, while protecting sensitive information in that record."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "DataRequester"
+    }],
+    "key" : "authorize-metadata-changes",
+    "conformance" : ["SHALL"],
+    "requirement" : "The Data Requester **SHALL** ensure that any changes it makes to the security metadata are authorized by the applicable policy."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ConsentAuthor"
+    }],
+    "key" : "check-enforceability",
+    "conformance" : ["SHOULD"],
+    "requirement" : "The Consent Author **SHOULD** check that the intended enforcement system can interpret the rules and surface unsupported or ambiguous provisions rather than implying that they will be enforced."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "combine-rules",
+    "conformance" : ["SHALL"],
+    "requirement" : "Access Control **SHALL** use a defined policy for combining applicable rules, including conflicting provisions."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "DataRequester"
+    }],
+    "key" : "do-not-claim-completeness",
+    "requirement" : "The Data Requester **SHALL NOT** represent a view known to be redacted as a complete record."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "enforce-decision",
+    "conformance" : ["SHALL"],
+    "requirement" : "Access Control **SHALL** enforce the resulting decision."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "evaluate-consents",
+    "conformance" : ["SHALL"],
+    "requirement" : "Access Control **SHALL** retrieve and evaluate the applicable Consents and other governing policies before releasing information, taking account of Consent status, applicable periods, purposes, requesting parties, location conditions, and obligations."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ConsentAuthor"
+    }],
+    "key" : "explain-consent-rules",
+    "conformance" : ["SHOULD"],
+    "requirement" : "The Consent Author **SHOULD** explain the effect of the rules in terms understandable to the data subject or authorized representative, including the difference between denying access and permitting access subject to redaction."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "mark-redacted-view",
+    "conformance" : ["SHOULD"],
+    "requirement" : "Access Control **SHOULD** mark redacted views with `REDACTED` in `meta.security` and indicate that information has been withheld without revealing that information."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ConsentAuthor"
+    }],
+    "key" : "preserve-consent-meaning",
+    "conformance" : ["SHALL"],
+    "requirement" : "The Consent Author **SHALL** represent permit or deny decisions, applicable purposes, label criteria, and location conditions without changing their intended meaning."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "DataRequester"
+    }],
+    "key" : "preserve-security-metadata",
+    "conformance" : ["SHOULD"],
+    "requirement" : "The Data Requester **SHOULD** preserve applicable security labels and redaction indicators when storing or forwarding information."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "process-inline-labels",
+    "conformance" : ["SHALL"],
+    "requirement" : "When `PROCESSINLINELABEL` is present, Access Control **SHALL** process the inline labels before disclosure or withhold information whose release it cannot establish is permitted."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "protect-referenced-resources",
+    "conformance" : ["SHALL"],
+    "requirement" : "Access Control **SHALL** evaluate referenced resources independently and enforce the same applicable restrictions when those resources are requested directly or included in a response."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ConsentAuthor"
+    }],
+    "key" : "provide-labeling-methods",
+    "conformance" : ["SHALL"],
+    "requirement" : "The Consent Author **SHALL** provide methods for the patient to label resources or elements within resources according to the applicable classification scheme."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "DataRequester"
+    }],
+    "key" : "provide-location-context",
+    "conformance" : ["SHALL"],
+    "requirement" : "For location-based decisions, the Data Requester **SHALL** provide the request context required by the applicable policy, including access location."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ConsentAuthor"
+    }],
+    "key" : "record-consent",
+    "conformance" : ["SHALL"],
+    "requirement" : "To record such a decision, the Consent Author **SHALL** create Consent resources associated with the correct patient, including the status and provisions needed to express the data subject's decisions."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ConsentAuthor"
+    }],
+    "key" : "record-redaction-obligation",
+    "conformance" : ["SHALL"],
+    "requirement" : "When recording the element level redaction alternative, the Consent Author **SHALL** represent the redaction obligation in the Consent."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "redact-content",
+    "conformance" : ["SHALL"],
+    "requirement" : "When producing a redacted Patient, Access Control **SHALL** remove disallowed content from structured elements and narrative, including repeated details and references that would disclose the withheld information."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "reflect-inline-labels",
+    "conformance" : ["SHALL"],
+    "requirement" : "Before disclosing a resource containing inline security labels, Access Control **SHALL** ensure that each inline label code is also present in the resource's `meta.security`."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "remove-obsolete-inline-codes",
+    "conformance" : ["SHALL"],
+    "requirement" : "When all content associated with an inline label code has been redacted, Access Control **SHALL** remove that code from the returned resource's `meta.security` if it is not otherwise applicable or required by policy."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "report-enforcement-failure",
+    "conformance" : ["SHALL"],
+    "requirement" : "Access Control **SHALL** make **access denied** explicit through an appropriate error or denial response without exposing protected content."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "DataRequester"
+    }],
+    "key" : "request-context",
+    "conformance" : ["SHALL"],
+    "requirement" : "For each access, the Data Requester **SHALL** declare the applicable PurposeOfUse and identify the organization or individual on whose behalf the request is made."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "DataRequester"
+    }],
+    "key" : "request-redacted-view",
+    "conformance" : ["MAY"],
+    "requirement" : "The Data Requester **MAY** request a redacted view when it cannot receive the full resource; that request does not require disclosure of information that the applicable Consent or policy prohibits."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "require-authorization",
+    "requirement" : "Access Control **SHALL NOT** allow trust in a recipient to override an applicable denial or otherwise substitute for authorization."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "DataRequester"
+    }],
+    "key" : "show-incompleteness",
+    "conformance" : ["SHOULD"],
+    "requirement" : "The Data Requester **SHOULD** make the possibility of withheld information apparent to users making clinical decisions, without revealing the withheld content (related to do-not-claim-completeness)."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "ConsentAuthor"
+    }],
+    "key" : "update-consent",
+    "conformance" : ["SHALL"],
+    "requirement" : "The Consent Author **SHALL** support updating those resources when the decisions change."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "update-security-metadata",
+    "conformance" : ["SHALL"],
+    "requirement" : "For a redacted data, Access Control **SHALL** ensure that security metadata describes the resulting view, retaining labels for content that remains and changing confidentiality only as authorized by policy."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "valid-redacted-resource",
+    "conformance" : ["SHALL"],
+    "requirement" : "Access Control **SHALL** ensure that the result remains valid for the conformance claims made in the response."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "verify-location",
+    "requirement" : "Access Control **SHALL NOT** treat an unverified location assertion as sufficient evidence that a location-based restriction does not apply."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "verify-request-context",
+    "conformance" : ["SHALL"],
+    "requirement" : "Access Control **SHALL** establish a trustworthy basis for the requester's identity, declared purpose, and any location used in the decision."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "withhold-invalid-resource",
+    "conformance" : ["SHALL"],
+    "requirement" : "If necessary redaction would make the resource invalid, Access Control **SHALL** withhold the affected resource rather than return it as a conformant resource."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
+      "valueBoolean" : true
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "withhold-unenforceable-content",
+    "requirement" : "Access Control **SHALL NOT** release information when an applicable rule or modifier extension cannot be interpreted or its required obligation cannot be fulfilled."
+  }]
 }

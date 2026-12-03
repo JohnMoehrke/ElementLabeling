@@ -77,6 +77,7 @@ Usage: #example
 * meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-ObservationValue#UNRELIABLE
 * meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#LIVARG
 * meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#IDS
+* meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#GENDER
 
 * name[+].use = #usual
 * name[=].family = "Schmidt"
@@ -144,9 +145,13 @@ Usage: #example
 Instance: ex-composition-element-labeled
 InstanceOf: Composition
 Title: "Composition with element-level security labels"
-Description: "Example Composition showing restricted mental-health and reproductive-health sections while leaving the clinical summary available.
+Description: """
+Example Composition showing restricted mental-health and reproductive-health sections while leaving the clinical summary available.
 
-Note that the .meta.security contains the highest Confidentiality code, the process inline label code indicating that element level labeling is used, and the applicable ActCodes for SEX and BH. This indicates that the overall Resource has all of these sensitivities and can't be released as is unless all of these are allowed."
+Note that the .meta.security contains the highest Confidentiality code, the process inline label code indicating that element level labeling is used, and the applicable ActCodes for SEX and BH. This indicates that the overall Resource has all of these sensitivities and can't be released as is unless all of these are allowed.
+
+Note that the problems section includes a sensitive Condition, but does not make reference to it in the Composition.section.text; so the section is not considered sensitive in itself.
+"""
 Usage: #example
 * meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#PROCESSINLINELABEL
 * meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-Confidentiality#R "restricted"
@@ -162,6 +167,14 @@ Usage: #example
 * section[+].title = "Clinical Summary"
 * section[=].text.status = #generated
 * section[=].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">The patient was seen for a routine follow-up.</div>"
+
+* section[+].title = "Problems"
+* section[=].code = http://loinc.org#11450-4 "Problem list - Reported"
+* section[=].text.status = #generated
+* section[=].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Problem list entries are referenced below.</div>"
+* section[=].entry[+] = Reference(ex-condition-hypertension)
+* section[=].entry[+] = Reference(ex-condition-osteoarthritis)
+* section[=].entry[+] = Reference(ex-condition-depression)
 
 * section[+].title = "Allergies"
 * section[=].code = http://loinc.org#48765-2 "Allergies and adverse reactions Document"
@@ -190,7 +203,7 @@ Usage: #example
 * section[=].text.status = #generated
 * section[=].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Mental health assessment details.</div>"
 * section[=].extension[+].url = "http://hl7.org/fhir/StructureDefinition/element-securityLabel"
-* section[=].extension[=].valueCoding = http://terminology.hl7.org/CodeSystem/v3-Confidentiality#R "restricted"
+* section[=].extension[=].valueCoding = http://terminology.hl7.org/CodeSystem/v3-ActCode#BH
 * section[=].entry[+] = Reference(ex-observation-depression)
 * section[=].entry[+] = Reference(ex-procedure-psychotherapy)
 
@@ -224,6 +237,13 @@ Usage: #example
 * section[=].text.status = #generated
 * section[=].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">The patient was seen for a routine follow-up.</div>"
 
+* section[+].title = "Problems"
+* section[=].code = http://loinc.org#11450-4 "Problem list - Reported"
+* section[=].text.status = #generated
+* section[=].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Problem list entries are referenced below.</div>"
+* section[=].entry[+] = Reference(ex-condition-hypertension)
+* section[=].entry[+] = Reference(ex-condition-osteoarthritis)
+
 * section[+].title = "Allergies"
 * section[=].code = http://loinc.org#48765-2 "Allergies and adverse reactions Document"
 * section[=].text.status = #generated
@@ -248,9 +268,53 @@ Usage: #example
 
 // Mental Health Assessment section is removed
 // Reproductive Health Procedure section is removed
+// The behavioral-health Condition reference is removed from Problems.
 
 
 
+
+Instance: ex-condition-hypertension
+InstanceOf: Condition
+Title: "Essential hypertension"
+Description: "Example active hypertension on the problem list, managed with lisinopril."
+Usage: #example
+* clinicalStatus = http://terminology.hl7.org/CodeSystem/condition-clinical#active "Active"
+* verificationStatus = http://terminology.hl7.org/CodeSystem/condition-ver-status#confirmed "Confirmed"
+* category = http://terminology.hl7.org/CodeSystem/condition-category#problem-list-item "Problem List Item"
+* code = http://snomed.info/sct#59621000 "Essential hypertension"
+* subject = Reference(ex-patient-element-labeled)
+* onsetDateTime = "2025-06-01"
+* recordedDate = "2025-06-01"
+
+Instance: ex-condition-osteoarthritis
+InstanceOf: Condition
+Title: "Right knee osteoarthritis"
+Description: "Example active right knee osteoarthritis on the problem list."
+Usage: #example
+* clinicalStatus = http://terminology.hl7.org/CodeSystem/condition-clinical#active "Active"
+* verificationStatus = http://terminology.hl7.org/CodeSystem/condition-ver-status#confirmed "Confirmed"
+* category = http://terminology.hl7.org/CodeSystem/condition-category#problem-list-item "Problem List Item"
+* code = http://snomed.info/sct#239873007 "Osteoarthritis of knee"
+* bodySite = http://snomed.info/sct#6757004
+* bodySite.text = "Right knee"
+* subject = Reference(ex-patient-element-labeled)
+* onsetDateTime = "2018"
+* recordedDate = "2018-06-01"
+
+Instance: ex-condition-depression
+InstanceOf: Condition
+Title: "Depressive disorder"
+Description: "Example active depressive disorder on the problem list, protected by resource-level behavioral-health and restricted confidentiality labels."
+Usage: #example
+* meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#BH
+* meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-Confidentiality#R "restricted"
+* clinicalStatus = http://terminology.hl7.org/CodeSystem/condition-clinical#active "Active"
+* verificationStatus = http://terminology.hl7.org/CodeSystem/condition-ver-status#confirmed "Confirmed"
+* category = http://terminology.hl7.org/CodeSystem/condition-category#problem-list-item "Problem List Item"
+* code = http://snomed.info/sct#35489007 "Depressive disorder"
+* subject = Reference(ex-patient-element-labeled)
+* onsetDateTime = "2026-10-01"
+* recordedDate = "2026-10-01"
 
 Instance: ex-allergy-aspirin
 InstanceOf: AllergyIntolerance

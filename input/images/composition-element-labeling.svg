@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="532" viewBox="0 0 640 532" role="img" aria-labelledby="title description">
+  <title id="title">Element labeling within a FHIR Composition</title>
+  <desc id="description">A Clinical Summary Composition with six section boxes. Padlocks mark Mental Health Assessment with inline BH and Reproductive Health Procedure with inline SEX. Problems, Allergies, Medications, and Immunizations have no inline labels.</desc>
+  <defs>
+    <g id="lock" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 13V9a7 7 0 0 1 14 0v4"/>
+      <rect x="3" y="13" width="22" height="18" rx="3"/>
+      <path d="M14 20v5"/>
+    </g>
+  </defs>
+  <rect width="640" height="532" fill="#ffffff"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="24" y="50" width="592" height="440" rx="12" fill="#ffffff" stroke="#bccbd5" stroke-width="2"/>
+    <path d="M36 50h568a12 12 0 0 1 12 12v70H24V62a12 12 0 0 1 12-12z" fill="#eef4f7"/>
+    <text x="40" y="78" font-size="21" font-weight="700" fill="#17344a">Composition</text>
+    <text x="40" y="100" font-size="14" fill="#526473">Clinical Summary</text>
+    <text x="40" y="121" font-size="13" fill="#334c5c">meta.security: PROCESSINLINELABEL | R | BH | SEX</text>
+
+    <rect x="40" y="148" width="560" height="40" rx="6" fill="#eaf5fd" stroke="#7ec8f2" stroke-width="2"/>
+    <text x="56" y="174" font-size="20" font-weight="700" fill="#17344a">Problems</text>
+
+    <rect x="40" y="196" width="560" height="40" rx="6" fill="#e6f4f9" stroke="#1d9bc9" stroke-width="2"/>
+    <text x="56" y="222" font-size="20" font-weight="700" fill="#17344a">Allergies</text>
+
+    <rect x="40" y="244" width="560" height="40" rx="6" fill="#eaf6eb" stroke="#3fa544" stroke-width="2"/>
+    <text x="56" y="270" font-size="20" font-weight="700" fill="#17344a">Medications</text>
+
+    <rect x="40" y="292" width="560" height="40" rx="6" fill="#f5f8e3" stroke="#afc92b" stroke-width="2"/>
+    <text x="56" y="318" font-size="20" font-weight="700" fill="#17344a">Immunizations</text>
+
+    <rect x="40" y="340" width="560" height="62" rx="6" fill="#fdf8e4" stroke="#f2ce3c" stroke-width="2.5"/>
+    <use href="#lock" x="56" y="354" color="#8a6d06"/>
+    <text x="98" y="366" font-size="20" font-weight="700" fill="#17344a">Mental Health Assessment</text>
+    <text x="98" y="389" font-size="16" fill="#8a6d06">Inline label: BH</text>
+
+    <rect x="40" y="410" width="560" height="62" rx="6" fill="#fdeee6" stroke="#e7632b" stroke-width="2.5"/>
+    <use href="#lock" x="56" y="424" color="#a23f12"/>
+    <text x="98" y="436" font-size="20" font-weight="700" fill="#17344a">Reproductive Health Procedure</text>
+    <text x="98" y="459" font-size="16" fill="#a23f12">Inline label: SEX</text>
+
+  </g>
+</svg>
