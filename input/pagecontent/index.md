@@ -1,9 +1,9 @@
 
 <div markdown="1" class="dragon">
 
-This is an experimental IG. The content is fully from the perspective of the author, and is not endorsed by HL7 or any other organization. It is intended to be a discussion starter, and to solicit feedback from the community.
+This is an exploratory IG. The content is fully from the perspective of the author, and is not endorsed by HL7 or any other organization. It is intended to be a discussion starter, and to solicit feedback from the community.
 
-An experimental FHIR implementation guide showing how Element Labeling of data can be done and how a `Consent` can permit or deny access to that data. This also includes example of use of a rule based on a region outside a given Location, and use of consent limits.
+An FHIR implementation guide showing how Element Labeling of data can be done and how a `Consent` can permit or deny access to that data. This also includes example of use of a rule based on a region outside a given Location, and use of consent limits.
 <br/>
 </div>
 
@@ -12,11 +12,11 @@ An experimental FHIR implementation guide showing how Element Labeling of data c
 <br/>
 This IG is founded on HL7 FHIR Revision {{site.data.fhir.version}} found at [{{site.data.fhir.path}}]({{site.data.fhir.path}})
 
-This IG is founded on the CURRENT/LATEST version of the FHIR Extension Registry.
+This IG is founded on the HL7 Extension Registry path: {{site.data.fhir.ver.extensions}}
 <br/>
 </div>
 
-### Scope
+## Scope
 
 Other scenarios have shown Resource level labeling of data, with the assistance of a Security Labeling Service (SLS). However there are some use-cases where Resource level labeling is too gross:
 
@@ -29,7 +29,7 @@ Element Level labeling is not something that can be automated such as the Resour
 
 Consent can then indicate that these element level labeled data must be redacted in specific situations. In this case the Consent is setting a rule against allowing the sensitive data outside of the state `http://hl7.org/fhir/StructureDefinition/consent-notLocation`. There is an alternative that uses `http://hl7.org/fhir/StructureDefinition/consent-provision-limit` to have a rule that requires redaction of the sensitive topics.
 
-### Actors
+## Actors
 
 The technical actors involved in element labeling and consent enforcement are defined by this guide:
 
@@ -48,7 +48,7 @@ The actor responsibilities are summarized by the
 [Consent Author CapabilityStatement](CapabilityStatement-ConsentAuthorCapability.html), and
 [Access Control CapabilityStatement](CapabilityStatement-AccessControlCapability.html).
 
-#### From Consent and labels to authorized data
+### From Consent and labels to authorized data
 
 Consent authoring and data labeling are separate activities that use a shared interpretation of
 security labels. The Consent records the rule; the labels identify the information to which that
@@ -91,7 +91,7 @@ person's input. Neither applying a label nor recording a Consent grants access o
 subject to redaction results in disclosure only after the required redaction has been enforced;
 inability to enforce an applicable rule does not result in unrestricted access.
 
-### Use-cases
+## Use-cases
 
 Use-cases in this guide demonstrate that a resource can contain mixed-sensitivity data and that the
 access decision can be made against an element's inline security label rather than against the whole
@@ -103,7 +103,7 @@ an implementation may depart with a justified reason, and **MAY** indicates an o
 They supplement the CapabilityStatements without prescribing a particular authentication protocol or
 policy engine.
 
-#### Resource-level and inline labels
+### Resource-level and inline labels
 
 Each code applied to an element with `element-securityLabel` is also included in
 the resource's `meta.security`. The resource-level code signals that the resource contains
@@ -130,7 +130,7 @@ was withheld.
 §evaluate-consents^AccessControl:Access Control **SHALL** retrieve and evaluate the applicable Consents and other governing policies before releasing information, taking account of Consent status, applicable periods, purposes, requesting parties, location conditions, and obligations.§
 §combine-rules^AccessControl:Access Control **SHALL** use a defined policy for combining applicable rules, including conflicting provisions.§
 
-#### Labeled data within a Patient
+### Labeled data within a Patient
 
 <div>
 <img src="patient-element-labeling.svg" caption="Patient with element-level security labels" style="float: right; width: 30%; margin: 0 0 1em 1.5em;"/>
@@ -176,7 +176,7 @@ These redaction requirements also apply to the Composition use-case below.
 
 <div style="clear: both;"></div>
 
-#### Labeled sections within a Composition
+### Labeled sections within a Composition
 
 <div>
 <img src="composition-element-labeling.svg" caption="Composition with element-level security labels" style="float: right; width: 30%; margin: 0 0 1em 1.5em;"/>
@@ -227,7 +227,7 @@ Being able to process labels does not itself authorize receipt of sensitive info
 
 <div style="clear: both;"></div>
 
-#### Deny for out of state
+### Deny for out of state
 
 The [Deny out of state access to sensitive elements](Consent-ex-consent-out-of-state-sensitive-deny.html)
 Consent is a deny example for the `TREAT` purpose of use from out-of-state locations. Its provision
@@ -260,11 +260,11 @@ These requirements apply to both the deny and redaction alternatives.
 
 §audit-access-decision^AccessControl:For each access decision, Access Control **SHOULD** retain an audit record of the applicable Consent or policy and whether information was denied, redacted, or disclosed, while protecting sensitive information in that record.§
 
-### Conclusion
+## Conclusion
 
 The above examples are showing simply how element-level labeling and consent management can be applied in practice, highlighting the need for fine-grained control over sensitive data elements within FHIR resources. Note that use of element level labeling is only useful when there are enforcement mechanisms in place to respect and act upon these labels correctly by redacting them when necessary.
 
-### Requirements
+## Requirements
 
 The following requirements are not new, but are specifically relevant to the handling of element-level security labels and consent management within FHIR resources. These requirements are not limited to interoperability concerns but include both functional and non functional systems design requirements. They emphasize the need for proper enforcement, auditing, and adherence to the defined rules and obligations.
 

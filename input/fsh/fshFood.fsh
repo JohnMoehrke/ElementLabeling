@@ -131,6 +131,7 @@ Usage: #example
 * meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-Confidentiality#R "restricted"
 * meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#SEX
 * meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#BH
+* meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#MST
 * status = #final
 * type = http://loinc.org#34133-9 "Summary of Episode Note"
 * subject = Reference(ex-patient-element-labeled)
@@ -252,8 +253,15 @@ Usage: #example
 Instance: ex-condition-hypertension
 InstanceOf: Condition
 Title: "Essential hypertension"
-Description: "Example active hypertension on the problem list, managed with lisinopril."
+Description: """
+Example active hypertension on the problem list, managed with lisinopril.
+
+This is a counter example that uses element-level security labeling for AI Asserted notes. This is described in [AI Transparency on FHIR](https://hl7.org/fhir/uv/aitransparency/en/) IG. This also causes the process inline label, but this is not something that changes the confidentiality, so that is still Normal. In this case explicitly marked as Normal.
+"""
 Usage: #example
+* meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-Confidentiality#N
+* meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#PROCESSINLINELABEL
+* meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-ObservationValue#AIAST
 * clinicalStatus = http://terminology.hl7.org/CodeSystem/condition-clinical#active "Active"
 * verificationStatus = http://terminology.hl7.org/CodeSystem/condition-ver-status#confirmed "Confirmed"
 * category = http://terminology.hl7.org/CodeSystem/condition-category#problem-list-item "Problem List Item"
@@ -261,6 +269,10 @@ Usage: #example
 * subject = Reference(ex-patient-element-labeled)
 * onsetDateTime = "2025-06-01"
 * recordedDate = "2025-06-01"
+* note.authorString = "AI Generated"
+* note.text = "ipsom dolor sit amet"
+* note.extension[+].url = "http://hl7.org/fhir/StructureDefinition/element-securityLabel"
+* note.extension[=].valueCoding = http://terminology.hl7.org/CodeSystem/v3-ObservationValue#AIAST
 
 Instance: ex-condition-osteoarthritis
 InstanceOf: Condition
@@ -388,6 +400,8 @@ Description: "Example behavioral-health observation for a moderate depression sc
 Usage: #example
 * meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#BH
 * meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-Confidentiality#R "restricted"
+* meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#PROCESSINLINELABEL
+* meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-ObservationValue#AIAST
 * status = #final
 * code = http://loinc.org#44261-6 "Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]"
 * subject = Reference(ex-patient-element-labeled)
@@ -395,6 +409,8 @@ Usage: #example
 * effectiveDateTime = "2026-11-15"
 * valueInteger = 12
 * interpretation = http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation#H "High"
+* interpretation.extension[+].url = "http://hl7.org/fhir/StructureDefinition/element-securityLabel"
+* interpretation.extension[=].valueCoding = http://terminology.hl7.org/CodeSystem/v3-ObservationValue#AIAST
 
 Instance: ex-procedure-psychotherapy
 InstanceOf: Procedure
