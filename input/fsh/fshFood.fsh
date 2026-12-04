@@ -1,31 +1,5 @@
 
 
-Extension: ElementSecurityLabel
-Id: element-securityLabel
-Title: "Element Security Label"
-Description: "A security label applied to a specific element within a resource."
-Context: Element
-* ^url = "http://hl7.org/fhir/StructureDefinition/element-securityLabel"
-* ^status = #active
-* ^kind = #complex-type
-* ^abstract = false
-* ^type = "Extension"
-* value[x] only Coding
-* valueCoding 1..1
-
-Extension: ConsentNotLocation
-Id: consent-notLocation
-Title: "Consent Not Location"
-Description: "Restricts a Consent provision to only apply outside a specific location."
-Context: Consent.provision
-* ^url = "http://hl7.org/fhir/StructureDefinition/consent-notLocation"
-* ^status = #draft
-* ^kind = #complex-type
-* ^abstract = false
-* ^type = "Extension"
-* value[x] only Reference(Location)
-* valueReference 1..1
-
 Instance:   ex-patient-nominal
 InstanceOf: Patient
 Title:      "The Patient example"
@@ -204,6 +178,8 @@ Usage: #example
 * section[=].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Mental health assessment details.</div>"
 * section[=].extension[+].url = "http://hl7.org/fhir/StructureDefinition/element-securityLabel"
 * section[=].extension[=].valueCoding = http://terminology.hl7.org/CodeSystem/v3-ActCode#BH
+* section[=].extension[+].url = "http://hl7.org/fhir/StructureDefinition/element-securityLabel"
+* section[=].extension[=].valueCoding = http://terminology.hl7.org/CodeSystem/v3-ActCode#MST
 * section[=].entry[+] = Reference(ex-observation-depression)
 * section[=].entry[+] = Reference(ex-procedure-psychotherapy)
 
