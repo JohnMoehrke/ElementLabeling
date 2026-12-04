@@ -114,7 +114,7 @@ The Consent Author records the decision. The Data Requester identifies the purpo
 
 #### Take a look
 
-The [CI build](https://build.fhir.org/ig/JohnMoehrke/ElementLabeling/en/index.html) and [source repository](https://github.com/JohnMoehrke/ElementLabeling) contain the examples. The CI build changes as this experiment develops; it is not a published standard or a production-ready enforcement solution.
+The [CI build](https://build.fhir.org/ig/JohnMoehrke/ElementLabeling) and [source repository](https://github.com/JohnMoehrke/ElementLabeling) contain the examples. The CI build changes as this experiment develops; it is not a published standard or a production-ready enforcement solution.
 
 I would welcome feedback on the labeling, the location-based Consent provisions, and how best to represent and enforce the redaction obligation.
 
