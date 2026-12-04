@@ -97,12 +97,6 @@ Use-cases in this guide demonstrate that a resource can contain mixed-sensitivit
 access decision can be made against an element's inline security label rather than against the whole
 resource.
 
-The requirements within these use-cases apply to systems claiming conformance to this experimental
-guide. **SHALL** indicates a mandatory requirement, **SHOULD** indicates a recommendation from which
-an implementation may depart with a justified reason, and **MAY** indicates an optional capability.
-They supplement the CapabilityStatements without prescribing a particular authentication protocol or
-policy engine.
-
 ### Resource-level and inline labels
 
 Each code applied to an element with `element-securityLabel` is also included in
@@ -136,7 +130,8 @@ was withheld.
 <img src="patient-element-labeling.svg" caption="Patient with element-level security labels" style="float: right; width: 30%; margin: 0 0 1em 1.5em;"/>
 </div>
 
-The [Patient with element-level security labels](Patient-ex-patient-element-labeled.html) example
+The FHIR [Patient](https://hl7.org/fhir/R4/patient.html) resource represents an individual receiving care or other health-related services, and thus can have sensitive information that requires protection at the element level.
+The example [Patient with element-level security labels](Patient-ex-patient-element-labeled.html)
 shows how a historic name, protective-services address, medical identifier, gender identity, and recorded
 sex or gender can be individually labeled. The resource uses `meta.security` with
 `PROCESSINLINELABEL`, restricted confidentiality, and resource-level sensitivity codes. The
@@ -182,9 +177,10 @@ These redaction requirements also apply to the Composition use-case below.
 <img src="composition-element-labeling.svg" caption="Composition with element-level security labels" style="float: right; width: 30%; margin: 0 0 1em 1.5em;"/>
 </div>
 
-The [Composition with element-level security labels](Composition-ex-composition-element-labeled.html)
-example applies the same approach to a clinical summary. It includes both ordinary summary sections and
-specially labeled sensitive sections:
+The FHIR [Composition](https://hl7.org/fhir/R4/composition.html) resource is fundamental to [HL7 International Patient Summary (IPS)](https://hl7.org/fhir/uv/ips/en/) Implementation Guide.
+The example [Composition with element-level security labels](Composition-ex-composition-element-labeled.html)
+example applies the same element-level security labeling approach to the `sections` of a clinical summary.
+It includes both ordinary summary sections and specially labeled sensitive sections:
 
 - Problems link to hypertension, right-knee osteoarthritis, and depressive disorder Conditions. The section
   itself is unlabeled; the depressive disorder Condition carries resource-level `BH` and restricted
@@ -267,5 +263,11 @@ The above examples are showing simply how element-level labeling and consent man
 ## Requirements
 
 The following requirements are not new, but are specifically relevant to the handling of element-level security labels and consent management within FHIR resources. These requirements are not limited to interoperability concerns but include both functional and non functional systems design requirements. They emphasize the need for proper enforcement, auditing, and adherence to the defined rules and obligations.
+
+The requirements within these use-cases apply to systems claiming conformance to this
+guide. **SHALL** indicates a mandatory requirement, **SHOULD** indicates a recommendation from which
+an implementation may depart with a justified reason, and **MAY** indicates an optional capability.
+They supplement the CapabilityStatements without prescribing a particular authentication protocol or
+policy engine.
 
 §§§
