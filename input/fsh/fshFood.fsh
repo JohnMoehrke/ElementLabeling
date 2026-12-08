@@ -502,3 +502,23 @@ Usage: #example
 * provision.modifierExtension[=].extension[=].valueCodeableConcept = http://terminology.hl7.org/CodeSystem/v3-ActCode#BH
 * provision.modifierExtension[=].extension[+].url = "tag"
 * provision.modifierExtension[=].extension[=].valueCodeableConcept = http://terminology.hl7.org/CodeSystem/v3-ActCode#SEX
+
+CodeSystem: RequirementsCategories
+Title: "Requirements Categories"
+Description: "Categories for different types of requirements."
+* ^experimental = false
+* ^caseSensitive = true
+* ^status = #active
+* ^content = #complete
+* ^hierarchyMeaning = #grouped-by
+* #recipientEnforcement "Recipient Enforcement" "Where the Recipient is trusted to enforce some rules"
+* #untrustedRecipient "Untrusted Recipient" "Where the Recipient is not trusted to enforce some rules"
+
+ValueSet: RequirementsCategoryVs
+Title: "Requirements Categories VS"
+Description: "Value set for different types of requirements categories."
+* ^experimental = false
+* ^status = #active
+* RequirementsCategories#recipientEnforcement
+* RequirementsCategories#untrustedRecipient
+

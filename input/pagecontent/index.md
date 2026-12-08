@@ -216,7 +216,7 @@ Trust alone does not override Consent or authorize disclosure to a recipient wit
 §update-security-metadata^AccessControl:For a redacted data, Access Control **SHALL** ensure that security metadata describes the resulting view, retaining labels for content that remains and changing confidentiality only as authorized by policy.§
 §mark-redacted-view^AccessControl:Access Control **SHOULD** mark redacted views with `REDACTED` in `meta.security` and indicate that information has been withheld without revealing that information.§
 
-§enforce-received-obligations^DataRequester:The Data Requester **SHALL** enforce restrictions and obligations applicable to information it receives, including subsequent use or disclosure.§
+§enforce-received-obligations^DataRequester^recipientEnforcement:The Data Requester **SHALL** enforce restrictions and obligations applicable to information it receives, including subsequent use or disclosure.§
 §preserve-security-metadata^DataRequester:The Data Requester **SHOULD** preserve applicable security labels and redaction indicators when storing or forwarding information.§
 §authorize-metadata-changes^DataRequester:The Data Requester **SHALL** ensure that any changes it makes to the security metadata are authorized by the applicable policy.§
 Being able to process labels does not itself authorize receipt of sensitive information.
@@ -249,9 +249,9 @@ An alternative [Redact sensitive elements for access from out of state](Consent-
 §check-enforceability^ConsentAuthor:The Consent Author **SHOULD** check that the intended enforcement system can interpret the rules and surface unsupported or ambiguous provisions rather than implying that they will be enforced.§
 
 §withhold-unenforceable-content^AccessControl:Access Control **SHALL NOT** release information when an applicable rule or modifier extension cannot be interpreted or its required obligation cannot be fulfilled.§
-§report-enforcement-failure^AccessControl:Access Control **SHALL** make **access denied** explicit through an appropriate error or denial response without exposing protected content.§
-§delegate-enforcement^AccessControl:Access Control **MAY** delegate evaluation or redaction to a recipient trusted to enforce the applicable restrictions and obligations.§
-§ensure-delegated-enforcement^AccessControl:When delegating, Access Control **SHALL** ensure that the applicable restrictions and obligations are enforced before disclosure.§
+§report-enforcement-failure^AccessControl^untrustedRecipient:Access Control **SHALL** make **access denied** explicit through an appropriate error or denial response without exposing protected content.§
+§delegate-enforcement^AccessControl^recipientEnforcement:Access Control **MAY** delegate evaluation or redaction to a recipient trusted to enforce the applicable restrictions and obligations.§
+§ensure-delegated-enforcement^AccessControl^recipientEnforcement:When delegating, Access Control **SHALL** ensure that the applicable restrictions and obligations are enforced before disclosure.§
 These requirements apply to both the deny and redaction alternatives.
 
 §audit-access-decision^AccessControl:For each access decision, Access Control **SHOULD** retain an audit record of the applicable Consent or policy and whether information was denied, redacted, or disclosed, while protecting sensitive information in that record.§

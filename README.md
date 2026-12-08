@@ -21,3 +21,8 @@ Consent can then indicate that these element level labeled data must be redacted
 CI build - http://build.fhir.org/ig/JohnMoehrke/ElementLabeling/
 
 Blog article - https://healthcaresecprivacy.blogspot.com/2026/12/fhir-element-labeling-protect-sensitive.html
+
+## Issues with requirements
+
+see the documentation [IG guidance conformance statements](https://build.fhir.org/ig/FHIR/ig-guidance/en/conformance-statements.html#identifying-conformance-statements). I have added requirements and actors, but couldn't get the category stuff working. I wanted to have categories for recipient-enforcement.
+
