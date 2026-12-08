@@ -113,7 +113,7 @@ A resource-level sensitivity code that is found as an element level label only a
 By replicating inline labels at the .meta.security level, the Access Control can quickly determine the Resources that need special handling. Further to find the `PROCESSINLINELABEL` code indicates that there are still inline labels that require processing.
 
 §reflect-inline-labels^AccessControl:Before disclosing a resource containing inline security labels, Access Control **SHALL** ensure that each inline label code is also present in the resource's `meta.security`.§
-§remove-obsolete-inline-codes^AccessControl:When all content associated with an inline label code has been redacted, Access Control **SHALL** remove that code from the returned resource's `meta.security` if it is not otherwise applicable or required by policy.§
+§remove-obsolete-inline-codes^AccessControl^recipientBasic:When all content associated with an inline label code has been redacted, Access Control **SHALL** remove that code from the returned resource's `meta.security` if it is not otherwise applicable or required by policy.§
 
 `PROCESSINLINELABEL` is a handling instruction, not a sensitivity code: it remains
 appropriate when any inline labels still need processing, but should be removed when none remain and no
@@ -159,11 +159,11 @@ Depending on the applicable Consent and policy, a request to access the Patient 
 
 §enforce-decision^AccessControl:Access Control **SHALL** enforce the resulting decision.§
 §require-authorization^AccessControl:Access Control **SHALL NOT** allow trust in a recipient to override an applicable denial or otherwise substitute for authorization.§
-§request-redacted-view^DataRequester:The Data Requester **MAY** request a redacted view when it cannot receive the full resource; that request does not require disclosure of information that the applicable Consent or policy prohibits.§
+§request-redacted-view^DataRequester^recipientBasic:The Data Requester **MAY** request a redacted view when it cannot receive the full resource; that request does not require disclosure of information that the applicable Consent or policy prohibits.§
 
-§redact-content^AccessControl:When producing a redacted Patient, Access Control **SHALL** remove disallowed content from structured elements and narrative, including repeated details and references that would disclose the withheld information.§
-§valid-redacted-resource^AccessControl:Access Control **SHALL** ensure that the result remains valid for the conformance claims made in the response.§
-§withhold-invalid-resource^AccessControl:If necessary redaction would make the resource invalid, Access Control **SHALL** withhold the affected resource rather than return it as a conformant resource.§
+§redact-content^AccessControl^recipientBasic:When producing a redacted Patient, Access Control **SHALL** remove disallowed content from structured elements and narrative, including repeated details and references that would disclose the withheld information.§
+§valid-redacted-resource^AccessControl^recipientBasic:Access Control **SHALL** ensure that the result remains valid for the conformance claims made in the response.§
+§withhold-invalid-resource?^AccessControl^recipientBasic:If necessary redaction would make the resource invalid, Access Control **SHALL** withhold the affected resource rather than return it as a conformant resource.§
 These redaction requirements also apply to the Composition use-case below.
 
 §do-not-claim-completeness^DataRequester:The Data Requester **SHALL NOT** represent a view known to be redacted as a complete record.§
@@ -213,8 +213,8 @@ Depending on the applicable Consent and policy, a request to access the Composit
 
 Trust alone does not override Consent or authorize disclosure to a recipient without the appropriate permissions.
 
-§update-security-metadata^AccessControl:For a redacted data, Access Control **SHALL** ensure that security metadata describes the resulting view, retaining labels for content that remains and changing confidentiality only as authorized by policy.§
-§mark-redacted-view^AccessControl:Access Control **SHOULD** mark redacted views with `REDACTED` in `meta.security` and indicate that information has been withheld without revealing that information.§
+§update-security-metadata^AccessControl^recipientBasic:For a redacted data, Access Control **SHALL** ensure that security metadata describes the resulting view, retaining labels for content that remains and changing confidentiality only as authorized by policy.§
+§mark-redacted-view^AccessControl^recipientBasic:Access Control **SHOULD** mark redacted views with `REDACTED` in `meta.security` and indicate that information has been withheld without revealing that information.§
 
 §enforce-received-obligations^DataRequester^recipientEnforcement:The Data Requester **SHALL** enforce restrictions and obligations applicable to information it receives, including subsequent use or disclosure.§
 §preserve-security-metadata^DataRequester:The Data Requester **SHOULD** preserve applicable security labels and redaction indicators when storing or forwarding information.§
@@ -249,7 +249,7 @@ An alternative [Redact sensitive elements for access from out of state](Consent-
 §check-enforceability^ConsentAuthor:The Consent Author **SHOULD** check that the intended enforcement system can interpret the rules and surface unsupported or ambiguous provisions rather than implying that they will be enforced.§
 
 §withhold-unenforceable-content^AccessControl:Access Control **SHALL NOT** release information when an applicable rule or modifier extension cannot be interpreted or its required obligation cannot be fulfilled.§
-§report-enforcement-failure^AccessControl^untrustedRecipient:Access Control **SHALL** make **access denied** explicit through an appropriate error or denial response without exposing protected content.§
+§report-enforcement-failure?^AccessControl^recipientNotTrusted:Access Control **SHALL** make **access denied** explicit through an appropriate error or denial response without exposing protected content.§
 §delegate-enforcement^AccessControl^recipientEnforcement:Access Control **MAY** delegate evaluation or redaction to a recipient trusted to enforce the applicable restrictions and obligations.§
 §ensure-delegated-enforcement^AccessControl^recipientEnforcement:When delegating, Access Control **SHALL** ensure that the applicable restrictions and obligations are enforced before disclosure.§
 These requirements apply to both the deny and redaction alternatives.

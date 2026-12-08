@@ -512,7 +512,8 @@ Description: "Categories for different types of requirements."
 * ^content = #complete
 * ^hierarchyMeaning = #grouped-by
 * #recipientEnforcement "Recipient Enforcement" "Where the Recipient is trusted to enforce some rules"
-* #untrustedRecipient "Untrusted Recipient" "Where the Recipient is not trusted to enforce some rules"
+* #recipientBasic "Basic Recipient" "Where the Recipient is trusted but does not have the ability to enforce some rules"
+* #recipientNotTrusted "Not Trusted Recipient" "Where the Recipient is not trusted to receive even Normal Data"
 
 ValueSet: RequirementsCategoryVs
 Title: "Requirements Categories VS"
@@ -520,5 +521,6 @@ Description: "Value set for different types of requirements categories."
 * ^experimental = false
 * ^status = #active
 * RequirementsCategories#recipientEnforcement
-* RequirementsCategories#untrustedRecipient
+* RequirementsCategories#recipientBasic
+* RequirementsCategories#recipientNotTrusted
 
