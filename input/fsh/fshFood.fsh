@@ -512,10 +512,13 @@ Description: "Categories for different types of requirements."
 * ^content = #complete
 * ^hierarchyMeaning = #grouped-by
 * #recipientEnforcement "Recipient Enforcement" "Where the Recipient is trusted to enforce some rules"
+* #untrustedRecipient "Untrusted Recipient" "Where the Recipient is not trusted to enforce some rules"
 
 ValueSet: RequirementsCategoryVs
 Title: "Requirements Categories VS"
 Description: "Value set for different types of requirements categories."
-* ^experimental = true
+* ^experimental = false
 * ^status = #active
-* codes from system RequirementsCategories
+* RequirementsCategories#recipientEnforcement
+* RequirementsCategories#untrustedRecipient
+

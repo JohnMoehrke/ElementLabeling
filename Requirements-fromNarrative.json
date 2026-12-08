@@ -109,6 +109,15 @@
   {
     "extension" : [{
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "DataRequester"
+    }],
+    "key" : "enforce-received-obligations",
+    "conformance" : ["SHALL"],
+    "requirement" : "The Data Requester **SHALL** enforce restrictions and obligations applicable to information it receives, including subsequent use or disclosure."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "AccessControl"
     }],
     "key" : "evaluate-consents",
