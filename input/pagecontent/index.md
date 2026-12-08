@@ -250,8 +250,8 @@ An alternative [Redact sensitive elements for access from out of state](Consent-
 
 §withhold-unenforceable-content^AccessControl:Access Control **SHALL NOT** release information when an applicable rule or modifier extension cannot be interpreted or its required obligation cannot be fulfilled.§
 §report-enforcement-failure^AccessControl:Access Control **SHALL** make **access denied** explicit through an appropriate error or denial response without exposing protected content.§
-§delegate-enforcement^AccessControl:Access Control **MAY** delegate evaluation or redaction to a recipient trusted to enforce the applicable restrictions and obligations.§
-§ensure-delegated-enforcement^AccessControl:When delegating, Access Control **SHALL** ensure that the applicable restrictions and obligations are enforced before disclosure.§
+§delegate-enforcement^AccessControl^recipientEnforcement:Access Control **MAY** delegate evaluation or redaction to a recipient trusted to enforce the applicable restrictions and obligations.§
+§ensure-delegated-enforcement^AccessControl^recipientEnforcement:When delegating, Access Control **SHALL** ensure that the applicable restrictions and obligations are enforced before disclosure.§
 These requirements apply to both the deny and redaction alternatives.
 
 §audit-access-decision^AccessControl:For each access decision, Access Control **SHOULD** retain an audit record of the applicable Consent or policy and whether information was denied, redacted, or disclosed, while protecting sensitive information in that record.§
