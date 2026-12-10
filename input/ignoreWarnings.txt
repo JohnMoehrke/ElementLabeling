@@ -14,3 +14,6 @@ Reference to deprecated ValueSet http://hl7.org/fhir/5.0/ValueSet/jurisdiction%
 # These are cases where the element-securityLabel is used inside the gender extensions
 This element does not match any known slice defined in the profile http://hl7.org/fhir/StructureDefinition/individual-genderIdentity|5.4.1 (this may not be a problem, but you should check that it's not intended to match a slice)
 This element does not match any known slice defined in the profile http://hl7.org/fhir/StructureDefinition/individual-recordedSexOrGender|5.4.1 (this may not be a problem, but you should check that it's not intended to match a slice)
+
+# we are using it, so no idea why it is complaining
+Unknown Parameters: [requirements-category-vs=http://johnmoehrke.github.io/ElementLabeling/ValueSet/RequirementsCategoryVs]

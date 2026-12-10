@@ -116,8 +116,25 @@ Usage: #example
 
 * birthDate = "1923-07-25"
 
+
+Invariant: element-security-label-only-on-sections
+Description: "element-securityLabel may only appear directly on a Composition.section."
+Severity: #error
+Expression: "descendants().ofType(Extension).where(url = 'http://hl7.org/fhir/StructureDefinition/element-securityLabel').count() = (section | section.repeat(section)).extension.where(url = 'http://hl7.org/fhir/StructureDefinition/element-securityLabel').count()"
+
+Profile: SensitiveComposition
+Parent: Composition
+Title: "Sensitive Composition"
+Description: "A composition profile for sensitive clinical documents, including sections and references that may contain sensitive information.
+
+Limits the element-securityLabel to only the *section elements"
+* obeys element-security-label-only-on-sections
+* section.extension contains
+ http://hl7.org/fhir/StructureDefinition/element-securityLabel named sensitivity 0..*
+
+
 Instance: ex-composition-element-labeled
-InstanceOf: Composition
+InstanceOf: SensitiveComposition
 Title: "Composition with element-level security labels"
 Description: """
 Example Composition showing restricted mental-health and reproductive-health sections while leaving the clinical summary available.
@@ -138,6 +155,9 @@ Usage: #example
 * date = "2026-12-03T08:56:00-06:00"
 * author = Reference(ex-patient-element-labeled)
 * title = "Sensitive Episode Summary"
+// The following is used as an example of an element-level security label on the title of the Composition -- that is not allowed
+//* title.extension[+].url = "http://hl7.org/fhir/StructureDefinition/element-securityLabel"
+//* title.extension[=].valueCoding = http://terminology.hl7.org/CodeSystem/v3-ActCode#BH
 
 * section[+].title = "Clinical Summary"
 * section[=].text.status = #generated
@@ -192,6 +212,7 @@ Usage: #example
 * section[=].extension[=].valueCoding = http://terminology.hl7.org/CodeSystem/v3-ActCode#SEX
 * section[=].entry[+] = Reference(ex-observation-pregnancy)
 * section[=].entry[+] = Reference(ex-procedure-abortion)
+
 
 Instance: ex-composition-nominal
 InstanceOf: Composition
