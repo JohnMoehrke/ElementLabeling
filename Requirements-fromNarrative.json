@@ -87,6 +87,25 @@
   },
   {
     "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementcategory",
+      "valueCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://johnmoehrke.github.io/ElementLabeling/CodeSystem/RequirementsCategories",
+          "code" : "recipientEnforcement",
+          "display" : "Recipient Enforcement"
+        }]
+      }
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "delegate-enforcement",
+    "conformance" : ["MAY"],
+    "requirement" : "Access Control **MAY** delegate evaluation or redaction to a recipient trusted to enforce the applicable restrictions and obligations."
+  },
+  {
+    "extension" : [{
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementshallnot",
       "valueBoolean" : true
     },
@@ -108,12 +127,41 @@
   },
   {
     "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementcategory",
+      "valueCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://johnmoehrke.github.io/ElementLabeling/CodeSystem/RequirementsCategories",
+          "code" : "recipientEnforcement",
+          "display" : "Recipient Enforcement"
+        }]
+      }
+    },
+    {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "DataRequester"
     }],
     "key" : "enforce-received-obligations",
     "conformance" : ["SHALL"],
     "requirement" : "The Data Requester **SHALL** enforce restrictions and obligations applicable to information it receives, including subsequent use or disclosure."
+  },
+  {
+    "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementcategory",
+      "valueCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://johnmoehrke.github.io/ElementLabeling/CodeSystem/RequirementsCategories",
+          "code" : "recipientEnforcement",
+          "display" : "Recipient Enforcement"
+        }]
+      }
+    },
+    {
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
+      "valueId" : "AccessControl"
+    }],
+    "key" : "ensure-delegated-enforcement",
+    "conformance" : ["SHALL"],
+    "requirement" : "When delegating, Access Control **SHALL** ensure that the applicable restrictions and obligations are enforced before disclosure."
   },
   {
     "extension" : [{
@@ -135,6 +183,16 @@
   },
   {
     "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementcategory",
+      "valueCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://johnmoehrke.github.io/ElementLabeling/CodeSystem/RequirementsCategories",
+          "code" : "recipientBasic",
+          "display" : "Basic Recipient"
+        }]
+      }
+    },
+    {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "AccessControl"
     }],
@@ -216,6 +274,16 @@
   },
   {
     "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementcategory",
+      "valueCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://johnmoehrke.github.io/ElementLabeling/CodeSystem/RequirementsCategories",
+          "code" : "recipientBasic",
+          "display" : "Basic Recipient"
+        }]
+      }
+    },
+    {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "AccessControl"
     }],
@@ -234,6 +302,16 @@
   },
   {
     "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementcategory",
+      "valueCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://johnmoehrke.github.io/ElementLabeling/CodeSystem/RequirementsCategories",
+          "code" : "recipientBasic",
+          "display" : "Basic Recipient"
+        }]
+      }
+    },
+    {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "AccessControl"
     }],
@@ -243,11 +321,22 @@
   },
   {
     "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementcategory",
+      "valueCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://johnmoehrke.github.io/ElementLabeling/CodeSystem/RequirementsCategories",
+          "code" : "recipientNotTrusted",
+          "display" : "Not Trusted Recipient"
+        }]
+      }
+    },
+    {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "AccessControl"
     }],
     "key" : "report-enforcement-failure",
     "conformance" : ["SHALL"],
+    "conditionality" : true,
     "requirement" : "Access Control **SHALL** make **access denied** explicit through an appropriate error or denial response without exposing protected content."
   },
   {
@@ -261,6 +350,16 @@
   },
   {
     "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementcategory",
+      "valueCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://johnmoehrke.github.io/ElementLabeling/CodeSystem/RequirementsCategories",
+          "code" : "recipientBasic",
+          "display" : "Basic Recipient"
+        }]
+      }
+    },
+    {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "DataRequester"
     }],
@@ -300,6 +399,16 @@
   },
   {
     "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementcategory",
+      "valueCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://johnmoehrke.github.io/ElementLabeling/CodeSystem/RequirementsCategories",
+          "code" : "recipientBasic",
+          "display" : "Basic Recipient"
+        }]
+      }
+    },
+    {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "AccessControl"
     }],
@@ -309,6 +418,16 @@
   },
   {
     "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementcategory",
+      "valueCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://johnmoehrke.github.io/ElementLabeling/CodeSystem/RequirementsCategories",
+          "code" : "recipientBasic",
+          "display" : "Basic Recipient"
+        }]
+      }
+    },
+    {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "AccessControl"
     }],
@@ -339,11 +458,22 @@
   },
   {
     "extension" : [{
+      "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementcategory",
+      "valueCodeableConcept" : {
+        "coding" : [{
+          "system" : "http://johnmoehrke.github.io/ElementLabeling/CodeSystem/RequirementsCategories",
+          "code" : "recipientBasic",
+          "display" : "Basic Recipient"
+        }]
+      }
+    },
+    {
       "url" : "http://hl7.org/fhir/tools/StructureDefinition/requirements-statementactor",
       "valueId" : "AccessControl"
     }],
     "key" : "withhold-invalid-resource",
     "conformance" : ["SHALL"],
+    "conditionality" : true,
     "requirement" : "If necessary redaction would make the resource invalid, Access Control **SHALL** withhold the affected resource rather than return it as a conformant resource."
   },
   {

@@ -120,7 +120,14 @@ Usage: #example
 Invariant: element-security-label-only-on-sections
 Description: "element-securityLabel may only appear directly on a Composition.section."
 Severity: #error
-Expression: "meta.security.empty() or meta.security.where(system = 'http://terminology.hl7.org/CodeSystem/v3-ActCode' and code = 'PROCESSINLINELABEL').exists().not() or descendants().ofType(Extension).where(url = 'http://hl7.org/fhir/StructureDefinition/element-securityLabel').count() = (section | section.repeat(section)).extension.where(url = 'http://hl7.org/fhir/StructureDefinition/element-securityLabel').count()"
+Expression: "meta.security.exists(
+  system = 'http://terminology.hl7.org/CodeSystem/v3-ActCode' and
+  code = 'PROCESSINLINELABEL'
+) implies (
+  descendants().extension('http://hl7.org/fhir/StructureDefinition/element-securityLabel').count()
+  =
+  repeat(section).extension('http://hl7.org/fhir/StructureDefinition/element-securityLabel').count()
+)"
 
 Profile: SensitiveComposition
 Parent: Composition
@@ -158,6 +165,10 @@ Usage: #example
 // The following is used as an example of an element-level security label on the title of the Composition -- that is not allowed
 //* title.extension[+].url = "http://hl7.org/fhir/StructureDefinition/element-securityLabel"
 //* title.extension[=].valueCoding = http://terminology.hl7.org/CodeSystem/v3-ActCode#BH
+
+// The following is use of element level security labeling at root, which should not be allowed by the definition of the extension
+//* extension[+].url = "http://hl7.org/fhir/StructureDefinition/element-securityLabel"
+//* extension[=].valueCoding = http://terminology.hl7.org/CodeSystem/v3-ActCode#BH
 
 * section[+].title = "Clinical Summary"
 * section[=].text.status = #generated

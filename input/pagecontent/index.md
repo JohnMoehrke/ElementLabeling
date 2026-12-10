@@ -12,7 +12,7 @@ An FHIR implementation guide showing how Element Labeling of data can be done an
 <br/>
 This IG is founded on HL7 FHIR Revision {{site.data.fhir.version}} found at [{{site.data.fhir.path}}]({{site.data.fhir.path}})
 
-This IG is founded on the HL7 Extension Registry path: {{site.data.fhir.ver.extensions}}
+This IG is founded on the CI build of theHL7 Extension Registry path: {{site.data.fhir.ver.extensions}}. The extension of interest in the CI build [https://build.fhir.org/ig/HL7/fhir-extensions/StructureDefinition/element-securityLabel](https://build.fhir.org/ig/HL7/fhir-extensions/en/StructureDefinition-element-securityLabel.html)
 <br/>
 </div>
 
