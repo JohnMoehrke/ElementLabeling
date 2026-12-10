@@ -1,8 +1,8 @@
 
 
-Instance:   ex-patient-nominal
+Instance:   ex-patient-redacted
 InstanceOf: Patient
-Title:      "The Patient example"
+Title:      "The Redacted Patient example"
 Description: "The patient example is a patient named John Jacob Jingleheimer Schmidt, who has a variety of names and identifiers. This example is used to demonstrate the use of multiple names, identifiers, and other patient attributes in FHIR. This is the patient giving consent for the use of their data for AI/ML training, with specific limits on the use of that data.
 
 This instance represents [Sensitive Patient](Patient-ex-patient-element-labeled.html) that has had the sensitive elements removed. When the sensitive data are removed, so are the .meta.security indicators of sensitive data that has been removed. However, the .meta.security may still contain the REDACTED code to indicate that some information has been redacted."
@@ -120,7 +120,7 @@ Usage: #example
 Invariant: element-security-label-only-on-sections
 Description: "element-securityLabel may only appear directly on a Composition.section."
 Severity: #error
-Expression: "descendants().ofType(Extension).where(url = 'http://hl7.org/fhir/StructureDefinition/element-securityLabel').count() = (section | section.repeat(section)).extension.where(url = 'http://hl7.org/fhir/StructureDefinition/element-securityLabel').count()"
+Expression: "meta.security.empty() or meta.security.where(system = 'http://terminology.hl7.org/CodeSystem/v3-ActCode' and code = 'PROCESSINLINELABEL').exists().not() or descendants().ofType(Extension).where(url = 'http://hl7.org/fhir/StructureDefinition/element-securityLabel').count() = (section | section.repeat(section)).extension.where(url = 'http://hl7.org/fhir/StructureDefinition/element-securityLabel').count()"
 
 Profile: SensitiveComposition
 Parent: Composition
@@ -214,15 +214,66 @@ Usage: #example
 * section[=].entry[+] = Reference(ex-procedure-abortion)
 
 
-Instance: ex-composition-nominal
-InstanceOf: Composition
-Title: "Nominal Composition"
-Description: "A composition instance with nominal data, representing a typical clinical document without sensitive elements. Note that sensitive sections and references to sensitive resources are removed, so the .meta.security no longer contains restricted codes; thus the composition is now Normal Confidentiality. But the .meta.security COULD contain the REDACTED code to indicate that some information has been redacted. 
+Instance: ex-composition-redacted
+InstanceOf: SensitiveComposition
+Title: "Redacted Composition"
+Description: "A composition instance with redacted data, representing a typical clinical document without sensitive elements. Note that sensitive sections and references to sensitive resources are removed, so the .meta.security no longer contains restricted codes; thus the composition is now Normal Confidentiality. But the .meta.security COULD contain the REDACTED code to indicate that some information has been redacted. 
 
 Note that this resource would have the same id as the original composition. It has a different id here as a requirement in the publication process."
 Usage: #example
 * meta.security[+] = http://terminology.hl7.org/CodeSystem/v3-Confidentiality#N
 * meta.security[+] = 	http://terminology.hl7.org/CodeSystem/v3-ObservationValue#REDACTED
+
+* status = #final
+* type = http://loinc.org#34133-9 "Summary of Episode Note"
+* subject = Reference(ex-patient-element-labeled)
+* date = "2026-12-03T08:56:00-06:00"
+* author = Reference(ex-patient-element-labeled)
+* title = "Sensitive Episode Summary"
+
+* section[+].title = "Clinical Summary"
+* section[=].text.status = #generated
+* section[=].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">The patient was seen for a routine follow-up.</div>"
+
+* section[+].title = "Problems"
+* section[=].code = http://loinc.org#11450-4 "Problem list - Reported"
+* section[=].text.status = #generated
+* section[=].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Problem list entries are referenced below.</div>"
+* section[=].entry[+] = Reference(ex-condition-hypertension)
+* section[=].entry[+] = Reference(ex-condition-osteoarthritis)
+
+* section[+].title = "Allergies"
+* section[=].code = http://loinc.org#48765-2 "Allergies and adverse reactions Document"
+* section[=].text.status = #generated
+* section[=].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Aspirin allergy and penicillin allergy are recorded.</div>"
+* section[=].entry[+] = Reference(ex-allergy-aspirin)
+* section[=].entry[+] = Reference(ex-allergy-penicillin)
+
+* section[+].title = "Medications"
+* section[=].code = http://loinc.org#10160-0 "History of Medication use Narrative"
+* section[=].text.status = #generated
+* section[=].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">Multivitamin and lisinopril are included in the medication history.</div>"
+* section[=].entry[+] = Reference(ex-medication-multivitamin)
+* section[=].entry[+] = Reference(ex-medication-lisinopril)
+
+* section[+].title = "Immunizations"
+* section[=].code = http://loinc.org#11369-6 "History of Immunization note"
+* section[=].text.status = #generated
+* section[=].text.div = "<div xmlns=\"http://www.w3.org/1999/xhtml\">MMR, COVID-19, and influenza immunizations are recorded.</div>"
+* section[=].entry[+] = Reference(ex-immunization-mmr)
+* section[=].entry[+] = Reference(ex-immunization-covid)
+* section[=].entry[+] = Reference(ex-immunization-flu)
+
+// Mental Health Assessment section is removed
+// Reproductive Health Procedure section is removed
+// The behavioral-health Condition reference is removed from Problems.
+
+
+Instance: ex-composition-not-sensitive
+InstanceOf: SensitiveComposition
+Title: "Not Sensitive Composition"
+Description: "A composition instance with redacted data, representing a typical clinical document without sensitive elements."
+Usage: #example
 
 * status = #final
 * type = http://loinc.org#34133-9 "Summary of Episode Note"

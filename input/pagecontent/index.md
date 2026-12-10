@@ -154,7 +154,7 @@ The gender identity and recorded sex or gender examples are intentionally separa
 Depending on the applicable Consent and policy, a request to access the Patient can have three outcomes:
 
 1. No access is granted at all.
-2. Access is granted only to the extent that the element-level security labels COULD be used to redact that data leaving a [nominal](Patient-ex-patient-nominal.html) view of the resource.
+2. Access is granted only to the extent that the element-level security labels COULD be used to redact that data leaving a [redacted](Patient-ex-patient-redacted.html) view of the resource.
 3. The requesting system is authorized to receive the sensitive data and trusted to enforce the applicable restrictions, so it receives the full resource with all sensitive elements included and labeled.
 
 §enforce-decision^AccessControl:Access Control **SHALL** enforce the resulting decision.§
@@ -184,7 +184,7 @@ It includes both ordinary summary sections and specially labeled sensitive secti
 
 - Problems link to hypertension, right-knee osteoarthritis, and depressive disorder Conditions. The section
   itself is unlabeled; the depressive disorder Condition carries resource-level `BH` and restricted
-  confidentiality labels. The nominal view retains the ordinary problems but omits the depression
+  confidentiality labels. The redacted view retains the ordinary problems but omits the depression
   reference. Its section narrative does not repeat the sensitive diagnosis.
 - Allergies link to an active aspirin allergy and an active penicillin allergy.
 - Medications link to multivitamin and lisinopril medication statements.
@@ -208,7 +208,7 @@ entries and ensuring that the narrative does not repeat the withheld diagnosis.
 Depending on the applicable Consent and policy, a request to access the Composition can have three outcomes:
 
 1. No access is granted at all.
-2. The element-level security labels and referenced resources' security labels are used to remove disallowed sections and references, leaving a [nominal](Composition-ex-composition-nominal.html) view of the Composition.
+2. The element-level security labels and referenced resources' security labels are used to remove disallowed sections and references, leaving a [redacted](Composition-ex-composition-redacted.html) view of the Composition.
 3. The requesting system is authorized to receive the sensitive data and trusted to enforce the applicable restrictions, so it receives the full resource with all sensitive elements included and labeled.
 
 Trust alone does not override Consent or authorize disclosure to a recipient without the appropriate permissions.
