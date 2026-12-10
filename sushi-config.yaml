@@ -9,7 +9,8 @@ title: John Moehrke Element Labeling
 status: draft
 version: 0.2.0
 #fhirVersion: 4.3.0
-fhirVersion: 4.0.1
+#fhirVersion: 4.0.1
+fhirVersion: 5.0.0
 copyrightYear: 2021+
 releaseLabel: ci-build
 publisher:
@@ -41,7 +42,7 @@ parameters:  # see https://confluence.hl7.org/display/FHIR/Implementation+Guide+
   requirements-category-vs: "http://johnmoehrke.github.io/ElementLabeling/ValueSet/RequirementsCategoryVs"
   
 dependencies:
-  hl7.fhir.uv.extensions.r4:
+  hl7.fhir.uv.extensions:
     version: current
     id: extensions
     uri: http://hl7.org/fhir/extensions/ImplementationGuide/hl7.fhir.uv.extensions

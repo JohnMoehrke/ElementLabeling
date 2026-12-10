@@ -394,13 +394,13 @@ Description: "Example allergy to aspirin with hives as a clinical reaction."
 Usage: #example
 * clinicalStatus = http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical#active "Active"
 * verificationStatus = http://terminology.hl7.org/CodeSystem/allergyintolerance-verification#confirmed "Confirmed"
-* type = #allergy
+* type = http://hl7.org/fhir/allergy-intolerance-type#allergy
 * category = #medication
 * criticality = #high
 * code = http://www.nlm.nih.gov/research/umls/rxnorm#1191 "Aspirin"
 * patient = Reference(ex-patient-element-labeled)
 * onsetDateTime = "1985"
-* reaction[+].manifestation[+].text = "Hives"
+* reaction[+].manifestation[+].concept.text = "Hives"
 * reaction[=].severity = #moderate
 
 Instance: ex-allergy-penicillin
@@ -410,13 +410,13 @@ Description: "Example allergy to penicillin with rash as a clinical reaction."
 Usage: #example
 * clinicalStatus = http://terminology.hl7.org/CodeSystem/allergyintolerance-clinical#active "Active"
 * verificationStatus = http://terminology.hl7.org/CodeSystem/allergyintolerance-verification#confirmed "Confirmed"
-* type = #allergy
+* type = http://hl7.org/fhir/allergy-intolerance-type#allergy
 * category = #medication
 * criticality = #high
 * code = http://www.nlm.nih.gov/research/umls/rxnorm#7980 "benzylpenicillin"
 * patient = Reference(ex-patient-element-labeled)
 * onsetDateTime = "1978"
-* reaction[+].manifestation[+].text = "Rash"
+* reaction[+].manifestation[+].concept.text = "Rash"
 * reaction[=].severity = #mild
 
 Instance: ex-medication-multivitamin
@@ -424,8 +424,8 @@ InstanceOf: MedicationStatement
 Title: "Multivitamin medication statement"
 Description: "Example statement that the patient takes a daily multivitamin."
 Usage: #example
-* status = #active
-* medicationCodeableConcept.text = "Daily multivitamin"
+* status = http://hl7.org/fhir/CodeSystem/medication-statement-status#recorded
+* medication.concept.text = "Daily multivitamin"
 * subject = Reference(ex-patient-element-labeled)
 * effectivePeriod.start = "2024-01-01"
 * dateAsserted = "2026-12-03"
@@ -436,8 +436,8 @@ InstanceOf: MedicationStatement
 Title: "Lisinopril medication statement"
 Description: "Example statement that the patient takes lisinopril."
 Usage: #example
-* status = #active
-* medicationCodeableConcept = http://www.nlm.nih.gov/research/umls/rxnorm#29046 "Lisinopril"
+* status = http://hl7.org/fhir/CodeSystem/medication-statement-status#recorded
+* medication.concept = http://www.nlm.nih.gov/research/umls/rxnorm#29046 "Lisinopril"
 * subject = Reference(ex-patient-element-labeled)
 * effectivePeriod.start = "2025-06-01"
 * dateAsserted = "2026-12-03"
@@ -505,7 +505,7 @@ Usage: #example
 * status = #completed
 * code.text = "Outpatient psychotherapy"
 * subject = Reference(ex-patient-element-labeled)
-* performedDateTime = "2026-11-20"
+* occurrenceDateTime = "2026-11-20"
 
 Instance: ex-observation-pregnancy
 InstanceOf: Observation
@@ -531,8 +531,8 @@ Usage: #example
 * status = #completed
 * code = http://snomed.info/sct#386639001 "Termination of pregnancy"
 * subject = Reference(ex-patient-element-labeled)
-* performedPeriod.start = "1962-06-01"
-* performedPeriod.end = "1962-06-01"
+* occurrencePeriod.start = "1962-06-01"
+* occurrencePeriod.end =  "1962-06-01"
 
 Instance: ex-consent-out-of-state-sensitive-deny
 InstanceOf: Consent
@@ -540,12 +540,11 @@ Title: "Deny out of state access to sensitive elements"
 Description: "Denies out-of-state treatment access to elements labeled restricted or very restricted."
 Usage: #example
 * status = #active
-* scope = http://terminology.hl7.org/CodeSystem/consentscope#patient-privacy "Privacy Consent"
 * category = http://terminology.hl7.org/CodeSystem/consentcategorycodes#hcd "Health Care Directive"
-* patient = Reference(ex-patient-element-labeled)
-* dateTime = "2026-12-03T08:56:00-06:00"
-* policyRule = http://terminology.hl7.org/CodeSystem/v3-ActCode#OPTOUT "op-out"
-* provision.type = #deny
+* subject = Reference(ex-patient-element-labeled)
+* date = "2026-12-03"
+* regulatoryBasis = http://terminology.hl7.org/CodeSystem/v3-ActCode#OPTOUT "op-out"
+* decision = #deny
 * provision.purpose[+] = http://terminology.hl7.org/CodeSystem/v3-ActReason#TREAT "treatment"
 * provision.securityLabel[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#BH
 * provision.securityLabel[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#SEX
@@ -567,12 +566,11 @@ Title: "Redact sensitive elements for access from out of state"
 Description: "Redacts sensitive elements for access from out-of-state treatment, ensuring that only non-sensitive data is available."
 Usage: #example
 * status = #active
-* scope = http://terminology.hl7.org/CodeSystem/consentscope#patient-privacy "Privacy Consent"
 * category = http://terminology.hl7.org/CodeSystem/consentcategorycodes#hcd "Health Care Directive"
-* patient = Reference(ex-patient-element-labeled)
-* dateTime = "2026-12-03T08:56:00-06:00"
-* policyRule = http://terminology.hl7.org/CodeSystem/v3-ActCode#OPTOUT "op-out"
-* provision.type = #permit
+* subject = Reference(ex-patient-element-labeled)
+* date = "2026-12-03"
+* regulatoryBasis = http://terminology.hl7.org/CodeSystem/v3-ActCode#OPTOUT "op-out"
+* decision = #permit
 * provision.purpose[+] = http://terminology.hl7.org/CodeSystem/v3-ActReason#TREAT "treatment"
 * provision.securityLabel[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#BH
 * provision.securityLabel[+] = http://terminology.hl7.org/CodeSystem/v3-ActCode#SEX

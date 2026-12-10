@@ -8,8 +8,9 @@
 The assigned auto-oid-root value '1.3.6.1.4.1.66281.2.20' is not registered in https://github.com/FHIR/ig-registry/blob/master/oid-assignments.json so isn't known to be valid
 The extension http://hl7.org/fhir/StructureDefinition/elementdefinition-maxValueSet%
 
-# inherited
-Reference to deprecated ValueSet http://hl7.org/fhir/5.0/ValueSet/jurisdiction%
+# the usual
+MSG_DEPRECATED
+MSG_EXPERIMENTAL
 
 # These are cases where the element-securityLabel is used inside the gender extensions
 This element does not match any known slice defined in the profile http://hl7.org/fhir/StructureDefinition/individual-genderIdentity|5.4.1 (this may not be a problem, but you should check that it's not intended to match a slice)
